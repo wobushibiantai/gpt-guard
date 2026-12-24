@@ -1,0 +1,16 @@
+services:
+  upstream:
+    image: metacubex/mihomo:v1.19.33
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - ./private/node.yaml:/root/.config/mihomo/config.yaml:ro
+  guard:
+    build: .
+    network_mode: host
+    depends_on:
+      - upstream
+    restart: unless-stopped
+    volumes:
+      - ./private:/app/data
+    command: ["python", "-u", "main.py", "--data-dir", "/app/data"]

@@ -1,0 +1,9 @@
+*
+!main.py
+!preflight.py
+!gpt_guard/
+!gpt_guard/*.py
+!gpt_guard/ui.html
+!windows/
+!windows/使用说明.txt
+**/__pycache__/

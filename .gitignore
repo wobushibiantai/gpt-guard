@@ -1,0 +1,16 @@
+private/
+data/
+dist/
+__pycache__/
+*.py[cod]
+.env*
+.venv/
+*.conf
+*.key
+*.pem
+*.crt
+*.zip
+*.pyz
+node.yaml
+config.json
+state.json

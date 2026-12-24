@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPT Guard · 出口保护</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#14283b;font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+main,header>div{max-width:1050px;margin:auto;padding:0 28px}header{background:white;border-bottom:1px solid #dde6eb}header>div,.row,.group,.brand,.item{display:flex;align-items:center;gap:12px}header>div,.row,.item{justify-content:space-between}header>div{height:72px}.brand{font-size:20px;font-weight:700;letter-spacing:-.5px}.brand svg{background:#076761;color:#fff;padding:6px;border-radius:11px;width:35px;height:35px}.tag,small,.muted{color:#607385;font-size:13px}.tag{background:#edf2f5;padding:3px 10px;border-radius:6px;font-weight:500;letter-spacing:0}
+svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.85;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,.btn{background:#fff;cursor:pointer;display:inline-flex;gap:7px;align-items:center;justify-content:center;font:inherit;text-decoration:none;color:#1d394d;border:1px solid #d4dee3;border-radius:9px;padding:9px 15px;font-weight:500;white-space:nowrap}
+button:hover,.btn:hover{filter:brightness(.95)}button:disabled{cursor:wait;opacity:.6}.primary{background:#05665f;color:white;border-color:#05665f}.danger{color:#ae3029;border-color:#ead2d0}h1,h2,h3,p{margin:0}h1{font-size:25px;letter-spacing:-.6px}h2{font-size:17px}h3{font-size:15px}main{padding-bottom:35px}.title{margin:32px 0 18px}
+.hero{position:relative;background:linear-gradient(113deg,#103343,#075957);color:white;border-radius:19px;overflow:hidden;padding:30px 32px;box-shadow:0 8px 20px #2946550c}.hero.bad{background:linear-gradient(115deg,#402736,#773b3a)}.hero .muted{color:#c1d9db}.hero.bad .muted{color:#f2d6d1}.hero .group{gap:16px}.hero strong{font-size:27px;line-height:1.45}.shield{background:#7cf2c11a;color:#78f2c0;border:1px solid #84e7cf45;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;flex:none}.bad .shield{color:#ffbdb5;background:#fff1}.shield svg{width:32px;height:32px}
+.hero:before{content:"";position:absolute;width:390px;height:390px;right:-40px;top:-300px;border:1px solid #ffffff19;border-radius:50%;box-shadow:0 0 0 26px #ffffff05,0 0 0 53px #ffffff05,0 0 0 82px #ffffff05,0 0 0 114px #ffffff05;pointer-events:none}
+.metrics{margin-top:26px;padding-top:22px;border-top:1px solid #ffffff26;display:grid;grid-template-columns:1.4fr 1fr 1fr .55fr;gap:15px}.metrics b{display:block;font-size:17px;margin-top:4px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.metrics b:first-child{font-weight:500}
+.cards{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;margin:18px 0}.panel,details{background:white;border:1px solid #dfe7eb;border-radius:16px;padding:22px 24px;min-width:0}.panel h2,.panel h3{display:flex;align-items:center;gap:9px}.panel svg{color:#177970}.panel .row{margin-bottom:14px}.num{font-size:13px;font-weight:500;color:#15665f;background:#e4f6f0;border-radius:20px;padding:2px 10px}.item{border-top:1px solid #edf0f3;padding:12px 0;overflow-wrap:anywhere}.item:last-child{padding-bottom:0}.empty{padding:30px 0 21px;text-align:center;color:#63788a}.empty svg{width:32px;height:32px;color:#7a95a3;margin-bottom:5px}.empty b{display:block;color:#3a5364;font-weight:600;margin-bottom:5px}.dim{color:#617487}.good{color:#007665}.warn{color:#b33828}
+summary{cursor:pointer;font-weight:600;font-size:15px}details{padding:17px 24px}#log{padding-top:12px;font-size:13px}#log .item{justify-content:flex-start;align-items:flex-start}#log small{flex:none}
+dialog{border:0;border-radius:18px;color:inherit;width:min(480px,92vw);padding:26px;box-shadow:0 24px 100px #00172644}dialog::backdrop{background:#0a24364d}dialog p{margin:10px 0 18px}dialog h3{margin-top:17px}input{width:100%;padding:10px;font-size:14px;border:1px solid #ccd9df;border-radius:8px}#notice{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#14283b;padding:10px 20px;color:white;border-radius:10px;z-index:10}footer{margin-top:17px;text-align:center}[hidden]{display:none!important}.close{border:0;font-size:22px;padding:0 8px}.dot{display:inline-block;width:7px;height:7px;background:#119c77;border-radius:50%;margin-right:7px}.bad .dot{background:#bc5447}
+@media(max-width:750px){main,header>div{padding:0 16px}.hero,.panel,details{padding:20px}.title{margin:20px 0 14px}.metrics{grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;padding-top:14px}.metrics b{font-size:15px}.cards{grid-template-columns:1fr;gap:14px;margin:14px 0}.hero strong{font-size:22px}.shield{width:44px;height:44px;border-radius:14px}.hero .group{gap:11px}.brand{font-size:17px;gap:7px}header>div{height:62px}.tag{font-size:11px;padding:2px 6px}button,.btn{font-size:13px;padding:8px 10px}.title .group{gap:6px}h1{font-size:20px}footer{padding-bottom:22px}.empty{padding:15px 0}.title button svg{display:none}.hero:before{opacity:.35}}
+</style>
+<svg style="display:none"><defs>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5.7v6.1Q4 18.5 12 22q8-3.5 8.5-10.2V5.7Z"/><path d="m8 12 2.6 2.6L16 9"/></symbol>
+<symbol id="deviceIcon" viewBox="0 0 24 24"><rect x="2" y="4" width="16" height="12" rx="2"/><path d="M6 20h6m-3-4v4"/><rect x="15" y="10" width="7" height="11" rx="1.5" fill="white"/></symbol>
+<symbol id="refresh" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1.5 7M20 4v6h-6"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 4v3"/></symbol>
+</defs></svg>
+<header><div><div class="brand"><svg><use href="#shield"/></svg>GPT Guard<span class="tag" id="role">控制台</span></div><button class="primary" id="join" hidden>＋ 接入设备</button></div></header>
+<main>
+<div class="row title"><h1>ChatGPT 保护</h1><div class="group"><button id="test"><svg><use href="#refresh"/></svg>重新检测</button><button id="kill" class="danger" hidden>暂停转发</button></div></div>
+<section class="hero bad" id="hero" aria-live="polite">
+<div class="group"><div class="shield"><svg><use id="icon" href="#lock"/></svg></div><div><strong id="headline">正在获取状态</strong><p class="muted" id="desc">等待检测结果</p></div></div>
+<div class="metrics"><div><span class="muted">指定节点</span><b id="node">—</b></div><div><span class="muted">锁定 IP</span><b id="pin">—</b></div><div><span class="muted">当前出口</span><b id="ip">—</b></div><div><span class="muted">检测延迟</span><b id="lat">—</b></div></div></section>
+<div class="cards"><section class="panel"><div class="row"><h2><svg><use href="#deviceIcon"/></svg><span id="devTitle">接入设备</span></h2><span class="num" id="count">—</span></div>
+<div id="devices"></div><div id="empty" class="empty" hidden><svg><use href="#deviceIcon"/></svg><b>暂无客户端上报</b><small>仅显示主动上报心跳的客户端</small></div>
+<button id="use" class="primary" style="margin-top:16px" hidden>打开 ChatGPT 专用窗口</button>
+</section>
+<section class="panel"><div class="row"><h2><svg><use href="#lock"/></svg>保护策略</h2></div>
+<div class="item"><span class="dim">允许的网段</span><b id="scope">—</b></div>
+<div class="item"><span class="dim">出口异常</span><b id="policy">—</b></div>
+<div class="item"><span class="dim">本次运行</span><span id="stats">—</span></div></section></div>
+<details><summary>最近记录</summary><div id="log"></div></details>
+<footer class="muted" id="stamp"></footer>
+</main>
+<dialog id="setup"><div class="row"><h2>接入设备</h2><button class="close" onclick="this.closest('dialog').close()" aria-label="关闭">×</button></div>
+<p class="muted">在指定局域网的 Windows 电脑解压并运行 start.bat。等出口校验通过后，点击「打开 ChatGPT 专用窗口」。其他应用保留原来的网络设置。</p>
+<input id="downloadKey" type="password" placeholder="管理员口令" autocomplete="off">
+<p id="dlError" class="warn"></p><button id="getZip" class="primary">下载 Windows 客户端</button></dialog>
+<dialog id="action"><h2 id="actTitle"></h2><p class="muted" id="explain"></p><input type="password" id="token" autocomplete="off" placeholder="管理员口令" hidden><p id="err" class="warn"></p><div class="group"><button onclick="this.closest('dialog').close()">取消</button><button class="primary" id="confirm">确认</button></div></dialog>
+<div hidden id="notice" role="status"></div>
+<script>
+const $=id=>document.getElementById(id),show=(id,val)=>$(id).hidden=!val,txt=(id,v)=>$(id).textContent=v;
+let current,busy=false,last=0,task,timer;
+function say(s){txt('notice',s);show('notice',true);clearTimeout(timer);timer=setTimeout(()=>show('notice',false),3300)}
+function item(id,left,right,cl='',tag='span'){let line=document.createElement('div');line.className='item';let a=document.createElement(tag),b=document.createElement('span');a.textContent=left;b.textContent=right;b.className=cl;line.append(a,b);$(id).append(line)}
+const clock=t=>new Date(t*1000).toLocaleTimeString('zh-CN',{hour12:false});
+function render(d){
+ current=d;const c=d.config,p=d.probe,k=d.lock,server=d.role==='server',local=server&&c.ui_host==='127.0.0.1',fixed=!!c.fixed_node;
+ txt('role',server?'NAS 服务端':'Windows 客户端');show('join',server);show('kill',server);txt('kill',k.kill_switch?'恢复校验':'暂停转发');
+ $('hero').classList.toggle('bad',!d.allowed);$('icon').setAttribute('href',d.allowed?'#shield':'#lock');
+ txt('headline',d.status_code==='HUB_OFFLINE'?'NAS 未就绪':d.allowed?(fixed?'出口已锁定':'正在转发'):k.kill_switch?'转发已暂停':'ChatGPT 已阻断');
+ txt('desc',d.allowed?(fixed?(p.loc||'IPv4')+' · 出口与锁定地址一致':d.reason):k.kill_switch?'手动暂停中，恢复后仍需通过出口校验。':d.reason);
+ txt('node',c.fixed_node||'普通模式');txt('pin',c.pinned_ipv4||k.golden_ip||'未锁定');txt('ip',p.ip||'未检测到');txt('lat',p.ok?p.latency_ms+' ms':'—');
+ txt('policy',fixed?'断开连接，禁止切线':'检查新连接');txt('scope',c.lan_cidr||'未指定网段');
+ txt('stats','放行 '+d.stats.allowed+'　拦截 '+d.stats.blocked);
+ let peers=d.peers.filter(x=>x.role==='client');$('devices').replaceChildren();show('empty',server&&!peers.length);
+ txt('devTitle',server?'接入设备':d.device_name);show('use',!server);$('use').disabled=!d.allowed;
+ if(server){txt('count',peers.filter(x=>x.online).length+' 在线');for(let x of peers)item('devices',x.device_name+' · '+x.lan_ip,!x.online?'离线':x.status==='ALLOW'?'出口匹配':'已阻断',!x.online?'dim':x.status==='ALLOW'?'good':'warn')}
+ else{txt('count',d.server_link.connected?'NAS 已连接':'NAS 未就绪');item('devices','本机代理',d.guard_proxy_addr);item('devices','分流范围','仅 ChatGPT 及相关资源')}
+ $('log').replaceChildren();for(let e of d.events.slice(0,15))item('log',clock(e.ts),e.message,e.level==='block'?'warn':'dim','small');
+ txt('stamp',(p.checked_at?'上次检测 '+clock(p.checked_at)+'　·　':'')+'仅保护专用窗口或已配置分流的 ChatGPT 连接');
+}
+async function api(path,data){let opt={cache:'no-store',signal:AbortSignal.timeout(15000)};if(data)Object.assign(opt,{method:'POST',headers:{'content-type':'application/json','x-guard-ui':'1','x-admin-token':$('token').value.trim()},body:JSON.stringify(data)});let r=await fetch('/api/'+path,opt);let d=await r.json();if(!r.ok)throw Error(d.error||'请求失败');return d}
+async function refresh(){if(busy)return;let n=++last;try{const d=await api('status');if(n===last)render(d)}catch{if(n!==last)return;current=null;$('hero').classList.add('bad');$('icon').setAttribute('href','#lock');txt('headline','控制台连接中断');txt('desc','无法确认当前保护状态');txt('stamp','正在重新连接');txt('ip','—');txt('lat','—');show('kill',false);show('use',false);show('join',false);txt('count','未知');$('devices').replaceChildren()}}
+async function post(path,data={}){busy=true;++last;$('test').disabled=$('confirm').disabled=true;try{await api(path,data);render(await api('status'))}finally{busy=false;$('test').disabled=$('confirm').disabled=false}}
+$('test').onclick=async()=>{try{await post(current?.role==='client'?'sync-now':'probe');say(current.allowed?'出口校验通过':'当前已阻断')}catch(e){say(e.message)}};
+$('join').onclick=()=>$('setup').showModal();
+$('setup').onclose=()=>$('downloadKey').value='';
+$('getZip').onclick=async()=>{
+ try{const r=await fetch('/download/windows-client.zip',{headers:{'x-admin-token':$('downloadKey').value.trim()}});
+ if(!r.ok)throw Error('下载失败，请核对管理口令');
+ const a=document.createElement('a');a.download='GPT-Guard-LAN.zip';a.href=URL.createObjectURL(await r.blob());a.click();setTimeout(()=>URL.revokeObjectURL(a.href),20000);$('setup').close()}
+ catch(e){txt('dlError',e.message)}};
+function confirmAction(title,explain,path,data={}){task=[path,data];txt('actTitle',title);txt('explain',explain);txt('err','');show('token',current.config.has_admin_token);$('action').showModal()}
+$('kill').onclick=()=>{let on=!current.lock.kill_switch;confirmAction(on?'暂停转发？':'恢复校验？',on?'将断开经 Guard 转发的 ChatGPT 连接。其他网站和应用不受影响。':'仅在出口校验通过后恢复转发。','kill-switch',{enabled:on})};
+$('use').onclick=async()=>{try{await post('open-chat');say('已请求打开专用窗口')}catch(e){say(e.message)}};
+$('confirm').onclick=async()=>{try{await post(...task);$('action').close()}catch(e){txt('err',e.message)}};
+$('action').onclose=()=>$('token').value='';refresh();setInterval(refresh,3000)
+</script></html>

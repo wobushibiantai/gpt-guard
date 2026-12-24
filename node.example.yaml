@@ -1,0 +1,11 @@
+mixed-port: 19871
+allow-lan: false
+bind-address: 127.0.0.1
+mode: rule
+proxies:
+  - name: fixed
+    type: socks5
+    server: replace-me.invalid
+    port: 1080
+rules:
+  - MATCH,fixed
